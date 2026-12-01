@@ -17,6 +17,11 @@ namespace MVC03.Repositories.Classes
             return await _dbcontext.Plans.AsNoTracking().ToListAsync(ct);
         }
 
+        public async Task<Plan?> GetPlanById(int id, CancellationToken ct = default)
+        {
+            return await _dbcontext.Plans.FirstOrDefaultAsync(c => c.Id == id,ct);
+        }
+
         public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
             return await _dbcontext.Plans.FindAsync([id], ct);
@@ -35,5 +40,7 @@ namespace MVC03.Repositories.Classes
             }
 
         }
+
+        
     }
 }

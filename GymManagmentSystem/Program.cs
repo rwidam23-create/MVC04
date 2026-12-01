@@ -1,7 +1,13 @@
+using AutoMapper;
 using GymManagmentSystem.Context;
 using Microsoft.EntityFrameworkCore;
 using MVC03.Repositories.Classes;
 using MVC03.Repositories.Interfaces;
+using MVC04.Profiles;
+using MVC04.Repositories.Classes;
+using MVC04.Repositories.Interfaces;
+using MVC04.Services.Classes;
+using MVC04.Services.Interfaces;
 
 namespace GymManagmentSystem
 {
@@ -21,6 +27,13 @@ namespace GymManagmentSystem
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             //builder.Services.AddSingleton<IPlanRepository, IPlanRepository>();
             //builder.Services.AddTransient<IPlanRepository, IPlanRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
             var app = builder.Build();
             
             // Configure the HTTP request pipeline.
